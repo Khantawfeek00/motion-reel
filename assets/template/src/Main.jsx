@@ -21,10 +21,10 @@ const PresenterLayer = () => {
     (s.presenter || []).forEach((b) => beats.push({...b, t: acc + (b.t || 0)}));
     acc += s.dur;
   });
-  if (!beats.length || beats[0].t > 0)
-    beats.unshift({t: 0, expression: 'neutral', pose: 'idle', hands: 'none'});
+  if (!beats.length || beats[0].t > 0) beats.unshift({t: 0, expression: 'neutral', pose: 'idle', hands: 'none'});
+  // carry unspecified fields forward so a beat can change only the hands, say
   for (let i = 1; i < beats.length; i++) beats[i] = {...beats[i - 1], ...beats[i]};
-  return <Presenter beats={beats} enterAt={PRESENTER.enterAt ?? 0} />;
+  return <Presenter beats={beats} enterAt={PRESENTER.enterAt ?? 8} />;
 };
 
 const BadgeLayer = () => {
@@ -44,7 +44,7 @@ const BadgeLayer = () => {
       {chip && !PRESENTER && (
         <div style={{position: 'absolute', left: 410, top: 1748, opacity: s, transform: `translateX(${(1 - s) * -40}px)`}}>
           <Panel x={0} y={0} w={Math.max(300, 150 + chip.length * 15)} h={92} r={18} bw={5}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 14, height: '100%', padding: '0 22px'}}>
+            <div style={{height: '100%', display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px'}}>
               <span style={{background: C.red, color: C.paper, fontFamily: F.mono, fontWeight: 700, fontSize: 18, padding: '4px 10px', borderRadius: 8}}>NOW</span>
               <span style={{fontFamily: F.mono, fontWeight: 700, fontSize: 25, color: C.ink, whiteSpace: 'nowrap'}}>{chip}</span>
             </div>
