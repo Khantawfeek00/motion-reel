@@ -14,14 +14,14 @@ import { Panel } from './lib.jsx';
 export const IDENTITY = Object.freeze({
   id: 'remi-01',
   name: 'Remi',
-  skin: '#F2A57C',
-  skinShade: '#C9876B',
+  skin: '#E2A57C',
+  skinShade: '#C98760',
   hair: '#2A1C17',
   hairHi: '#4A342A',
-  hoodie: '#F7F3EB',         // cream hoodie, so Remi reads on cream, dark and accent backgrounds
+  hoodie: '#F7F6F1',         // cream hoodie, so Remi reads on cream, dark and accent backgrounds
   hoodieShade: '#DCD4C6',
-  accent: '#E4511F',         // fixed: drawstring tips, chest patch, blush (does not follow setTheme)
-  line: '#1B161A',
+  accent: '#EE4519',         // fixed: drawstring tips, chest patch, blush (does not follow setTheme)
+  line: '#18161A',
   lineW: 8,
 });
 
