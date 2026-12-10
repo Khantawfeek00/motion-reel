@@ -1,64 +1,35 @@
+// Reference sheet of the saved presenter (composition "CharacterSheet", render frame 40).
+// Shows every allowed expression and hand pose. Identity never changes between cells.
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
-import { Character, IDENTITY } from './character.jsx';
-import { C, F } from './lib.jsx';
+import {AbsoluteFill} from 'remotion';
+import {C, F} from './lib.jsx';
+import {Remi, IDENTITY, EXPRESSIONS} from './character.jsx';
 
 const CELLS = [
-  { label: 'neutral / idle', expression: 'neutral', pose: 'idle', hands: 'none' },
-  { label: 'smile / wave', expression: 'smile', pose: 'idle', hands: 'wave' },
-  { label: 'grin / thumbs-up', expression: 'grin', pose: 'tilt', hands: 'thumbs-up' },
-  { label: 'surprised / open', expression: 'surprised', pose: 'idle', hands: 'open' },
-  { label: 'thinking / chin', expression: 'thinking', pose: 'lean', hands: 'chin' },
-  { label: 'wink / point-up', expression: 'wink', pose: 'tilt', hands: 'point-up' },
-  { label: 'skeptical / shrug', expression: 'skeptical', pose: 'idle', hands: 'shrug' },
-  { label: 'talk / point-left', expression: 'talk', pose: 'lean', hands: 'point-left' },
+  ...EXPRESSIONS.map((e) => ({expression: e, hands: 'none', label: `expression: ${e}`})),
+  {expression: 'smile', hands: 'wave', label: 'hands: wave'},
+  {expression: 'neutral', hands: 'point-up', label: 'hands: point-up'},
+  {expression: 'neutral', hands: 'point-left', label: 'hands: point-left'},
+  {expression: 'grin', hands: 'thumbs-up', label: 'hands: thumbs-up'},
+  {expression: 'thinking', hands: 'chin', label: 'hands: chin'},
+  {expression: 'skeptical', hands: 'shrug', label: 'hands: shrug'},
+  {expression: 'smile', hands: 'open', label: 'hands: open'},
+  {expression: 'neutral', hands: 'none', pose: 'lean', label: 'pose: lean'},
 ];
+export const SHEET = {w: 2160, h: 3400};
 
 export const CharacterSheet = () => (
-  <AbsoluteFill style={{ background: C.cream }}>
-    <div style={{ position: 'absolute', left: 50, top: 36, fontFamily: F.head, fontWeight: 900, fontSize: 44, letterSpacing: -1, color: C.ink }}>
-      {IDENTITY.name} <span style={{ color: C.muted, fontWeight: 700, fontSize: 28 }}>({IDENTITY.id})</span>
-    </div>
-    <div style={{ position: 'absolute', left: 50, top: 92, fontFamily: F.mono, fontSize: 18, color: C.muted }}>
-      Locked identity. Only expression, pose, hands change.
-    </div>
-    {CELLS.map((c, idx) => {
-      const col = idx % 4;
-      const row = Math.floor(idx / 4);
-      const x = 40 + col * 255;
-      const y = 150 + row * 700;
-      const dark = idx % 2 === 1;
+  <AbsoluteFill style={{background: C.cream}}>
+    <div style={{position: 'absolute', left: 80, top: 50, fontFamily: F.head, fontWeight: 900, fontSize: 90, letterSpacing: -3, color: C.ink}}>{IDENTITY.name} <span style={{fontFamily: F.mono, fontWeight: 500, fontSize: 40, color: C.mute}}>id {IDENTITY.id} Â· locked identity Â· only expression, pose, hands change</span></div>
+    {CELLS.map((c, i) => {
+      const col = i % 4, row = Math.floor(i / 4);
+      const x = 40 + col * 525, y = 190 + row * 800;
       return (
-        <div
-          key={c.label}
-          style={{
-            position: 'absolute',
-            left: x,
-            top: y,
-            width: 240,
-            height: 640,
-            background: dark ? C.dark : C.paper,
-            border: `4px solid ${C.ink}`,
-            borderRadius: 20,
-            overflow: 'hidden',
-          }}
-        >
-          <div style={{ position: 'absolute', left: -20, top: 60, width: 280, height: 500 }}>
-            <Character expression={c.expression} pose={c.pose} hands={c.hands} changeAt={-10} />
+        <div key={i} style={{position: 'absolute', left: x, top: y, width: 500, height: 780, background: i >= 8 && i % 2 ? C.dark : C.paper, border: `6px solid ${C.ink}`, borderRadius: 28, overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: 10, top: 40, width: 470, height: 705}}>
+            <Remi expression={c.expression} hands={c.hands} pose={c.pose || 'idle'} changedAt={99} />
           </div>
-          <div
-            style={{
-              position: 'absolute',
-              left: 14,
-              top: 14,
-              fontFamily: F.mono,
-              fontWeight: 700,
-              fontSize: 16,
-              color: dark ? C.paper : C.ink,
-            }}
-          >
-            {c.label}
-          </div>
+          <div style={{position: 'absolute', left: 20, top: 16, fontFamily: F.mono, fontWeight: 700, fontSize: 30, color: i >= 8 && i % 2 ? C.paper : C.ink}}>{c.label}</div>
         </div>
       );
     })}
