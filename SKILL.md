@@ -8,7 +8,7 @@ compatibility: Needs bash, Node 18+, npm registry access, ffmpeg. Works in claud
 
 You turn one topic into a ~45–60 s vertical motion-graphics reel: kinetic captions at the top, one animated "object" per scene (an app window, a scored list, a phone post, a chart), hard cuts between scenes, and a brand badge in the corner. The look comes from a reference reel the user liked; the system is in `references/design-system.md` and a finished example lives in `references/example-instagram/`.
 
-Expect the whole job to take a while: research and storyboard, ~1–3 min of setup, a few rounds of review stills, then rendering at ~3–4 frames per second on a 1-core sandbox (a 55 s reel = 1,650 frames = 8–12 min, split over several tool calls). Tell the user this up front in one line. Apart from the presenter question in step 1, work without stopping to ask permission between steps.
+Expect the whole job to take a while: research and storyboard, ~1–3 min of setup, a few rounds of review stills, then rendering at ~3–4 frames per second on a 1-core sandbox (a 55 s reel ≈ 1,650 frames ≈ 8–12 min, split over several tool calls). Tell the user this up front in one line. Apart from the presenter question in step 1, work without stopping to ask permission between steps.
 
 ## What this style can and can't do
 
@@ -30,7 +30,7 @@ Use a tappable-options tool if available (e.g. `ask_user_input_v0`), otherwise p
 Pick sensible defaults for everything else and say what you assumed in the final summary.
 
 ### 2. Research
-Run web searches to verify and enrich the topic: 3-8 searches for a normal topic, more for broad or fast-moving ones, separate searches per product or entity, and fetch primary sources (official docs, papers, company or government pages) rather than relying on snippets. Write `research.md` in the project with each usable fact, its exact value, the source URL and whether a second source confirms it. Read `references/storyboard.md` for how to research for a reel (what counts as screenable material) and the fact rules.
+Run web searches to verify and enrich the topic: 3—8 searches for a normal topic, more for broad or fast-moving ones, separate searches per product or entity, and fetch primary sources (official docs, papers, company or government pages) rather than relying on snippets. Write `research.md` in the project with each usable fact, its exact value, the source URL and whether a second source confirms it. Read `references/storyboard.md` for how to research for a reel (what counts as screenable material) and the fact rules.
 
 ### 3. Angle, hook, storyboard
 Pick one story archetype, write three hook candidates and keep the most concrete, then write `storyboard.md`: one row per scene with duration, background, header, caption phrases with timings, the visual (component + data) and the source for every claim. Rules and a worked example are in `references/storyboard.md`. Show the storyboard to the user as a compact table in your reply and keep going, unless they asked to approve it first.
@@ -76,6 +76,6 @@ In the reply, keep it short: length and scene list in one or two sentences, whic
 - **No third-party logos, brand marks, mascots or copyrighted characters.** Suggest a product through generic UI (a feed, a chat box, a terminal) and its name in text.
 - **Real faces only from the user's own upload**, of themselves or someone they confirm agreed to appear, and only after they choose "Real face". Never generate, search for or imitate a real person's face, and never use a public figure.
 - **The illustrated character is locked.** Every video uses the same saved design (Remi, `remi-01`): same face, hair, glasses, outfit, colours, size and placement. Only expression, pose and hands change. Never edit `IDENTITY` or the drawing in `character.jsx` for a video; decline per-video look changes and explain why.
-- **Credit the creator** when the video promotes someone else's work (end card or badge), and write neutrally ("this free skill") unless the user says it is theirs.
+- **Credit the creator** when the video promotes someone else's work (end card or badge), and write neutrally ("this free skill...") unless the user says it is theirs.
 - **Contested political, medical, legal or financial topics:** present sourced facts, avoid advice framing, and give the main opposing view its own beat.
 - **Include the honest limitation** when the source states one. It costs one scene and makes everything else believable.
