@@ -20,7 +20,7 @@ export const SHEET = {w: 2160, h: 3400};
 
 export const CharacterSheet = () => (
   <AbsoluteFill style={{background: C.cream}}>
-    <div style={{position: 'absolute', left: 80, top: 50, fontFamily: F.head, fontWeight: 900, fontSize: 90, letterSpacing: -3, color: C.ink}}>{IDENTITY.name} <span style={{fontFamily: F.mono, fontWeight: 500, fontSize: 40, color: C.mute}}>id {IDENTITY.id} Â· locked identity Â· only expression, pose, hands change</span></div>
+    <div style={{position: 'absolute', left: 80, top: 50, fontFamily: F.head, fontWeight: 900, fontSize: 90, letterSpacing: -3, color: C.ink}}>{IDENTITY.name} <span style={{fontFamily: F.mono, fontWeight: 500, fontSize: 40, color: C.mute}}>id {IDENTITY.id} · locked identity · only expression, pose, hands change</span></div>
     {CELLS.map((c, i) => {
       const col = i % 4, row = Math.floor(i / 4);
       const x = 40 + col * 525, y = 190 + row * 800;
