@@ -6,8 +6,8 @@ import {AbsoluteFill, Series} from 'remotion';
 import {C, Bg, Header, Caption, Stage, toneOf} from './lib.jsx';
 import {
   Tags, Terminal, TickRow, DealCards, RankPanel, Stamp, PhonePost,
-  CheckRows, Redline, ScorePanel, SortTable, CompareCards, ProCon, Coin,
-  Timeline, StatLockup, BarChart, QuoteCard, Approval, ChatPrompt, ChipCloud,
+  CheckRows, Redline, ScorePanel, SortTable, CompareCards, ProCon, Coin, Timeline,
+  StatLockup, BarChart, QuoteCard, Approval, ChatPrompt, ChipCloud,
 } from './components.jsx';
 import {Presenter} from './character.jsx';
 
@@ -24,7 +24,7 @@ const S = {
     <Frame dur={dur} tone={tone} name="Tags" caption="Attributes as *stickers.*">
       <Tags items={[
         {t: 'FREE', x: 150, y: 560, rot: -8, tone: 'accent', size: 150},
-        {t: 'MIT', x: 690, y: 610, rot: 6, size: 96},
+        {t: 'MIT', x: 690, y: 610, rot: 7, size: 96},
         {t: 'NO SIGNUP', x: 150, y: 860, rot: 4, tone: 'ink'},
         {t: '5 MINUTES', x: 330, y: 1070, rot: -5},
       ]} />
@@ -34,7 +34,7 @@ const S = {
     <Frame dur={dur} tone={tone} name="Terminal + TickRow + DealCards" caption="A command in, options out.">
       <Terminal command="/make-reel bees" status={[{from: 34, text: 'picking 3 of 20 angles', dots: true}, {from: 78, text: '3 angles written', ok: true}]} />
       <TickRow count={20} picked={[{index: 2, at: 50}, {index: 7, at: 60}, {index: 15, at: 70}]} left="20 angles" right="3 picked" rightAt={70} />
-      <DealCards cards={[{tag: '#3 MYTH', text: 'Bees do not see red the way we do.'}, {tag: '#8 HOW IT WORKS', text: 'A waggle dance encodes direction.'}, {tag: '#16 NUMBER', text: 'One sourced number goes here.'}]} at={80} />
+      <DealCards cards={[{tag: '#3 MYTH', text: 'Bees do not see red the way we do.'}, {tag: '#8 HOW IT WORKS', text: 'A waggle dance encodes direction.'}, {tag: '#16 NUMBER', text: 'One sourced number goes here.'}]} />
     </Frame>
   ),
   rank: ({dur, tone}) => (
@@ -60,7 +60,7 @@ const S = {
       <PhonePost
         mediaBig="$18,000"
         mediaSub="placeholder"
-        caption="This caption types out and gets cut at the character limit so you see exactly what the feed hides behind more."
+        caption="This caption types out and gets cut at the character limit so you can see exactly what the feed hides behind more."
         limit={90}
         cutAt={92}
         counter
@@ -83,16 +83,16 @@ const S = {
     <Frame dur={dur} tone={tone} name="Redline + ScorePanel" caption="Edits you can *see.*">
       <Redline
         dark
-        meta="— report"
+        meta="--report"
         dimAt={70}
         counters={[{label: 'swaps', kind: 'swap'}, {label: 'hidden', kind: 'reveal'}]}
         segments={[
-          'The ',
-          {swap: [' - ', ', '], at: 40},
+          'The plan',
+          {swap: [' — ', ', '], at: 40},
           'honestly',
-          {del: 'basically', at: 52},
+          {del: ' basically', at: 52},
           ' works',
-          {reveal: 'ZWSP', show: 'gone', at: 60},
+          {reveal: 'ZWSP', show: 30, gone: 60},
           '. Ship it',
           {add: ' today', at: 64},
           '.',
@@ -120,8 +120,8 @@ const S = {
         at={92}
         dimColdAt={115}
         cards={[
-          {title: '@big', sub: '2,000,000 followers', big: '400K', bigLabel: 'views', verdict: 'quiet day'},
-          {title: '@small', sub: '4,000 followers', big: '400K', bigLabel: 'views', verdict: 'something', hot: true},
+          {title: '@big', sub: '2,000,000 followers', big: '400K', bigLabel: 'views', verdict: 'a quiet day'},
+          {title: '@small', sub: '4,000 followers', big: '400K', bigLabel: 'views', verdict: 'found something', hot: true},
         ]}
       />
     </Frame>
