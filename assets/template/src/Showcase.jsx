@@ -214,7 +214,7 @@ export const SHOW_TOTAL = SHOW_DURS.reduce((a, b) => a + b, 0);
 export const Showcase = () => (
   <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
     <Series>
-      {LIST.map(([k, bg]) => {
+      {LIST.map(([k, bg], i) => {
         const Comp = S[k];
         return (
           <Series.Sequence key={k} durationInFrames={150}>
