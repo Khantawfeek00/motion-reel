@@ -6,8 +6,8 @@ import {AbsoluteFill, Series} from 'remotion';
 import {C, Bg, Header, Caption, Stage, toneOf} from './lib.jsx';
 import {
   Tags, Terminal, TickRow, DealCards, RankPanel, Stamp, PhonePost,
-  CheckRows, Redline, ScorePanel, SortTable, CompareCards, ProCon, Coin, Timeline,
-  StatLockup, BarChart, QuoteCard, Approval, ChatPrompt, ChipCloud,
+  CheckRows, Redline, ScorePanel, SortTable, CompareCards, ProCon, Coin,
+  Timeline, StatLockup, BarChart, QuoteCard, Approval, ChatPrompt, ChipCloud,
 } from './components.jsx';
 import {Presenter} from './character.jsx';
 
@@ -22,28 +22,34 @@ const Frame = ({dur, tone, name, caption, children}) => (
 const S = {
   tags: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="Tags" caption="Attributes as *stickers.*">
-      <Tags items={['FREE', 'MIT', 'NO SIGNUP', '5 MINUTES']} />
+      <Tags items={[
+        {t: 'FREE', x: 150, y: 560, rot: -8, tone: 'accent', size: 150},
+        {t: 'MIT', x: 690, y: 610, rot: 6, size: 96},
+        {t: 'NO SIGNUP', x: 150, y: 860, rot: 4, tone: 'ink'},
+        {t: '5 MINUTES', x: 330, y: 1070, rot: -5},
+      ]} />
     </Frame>
   ),
   terminal: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="Terminal + TickRow + DealCards" caption="A command in, options out.">
-      <Terminal command="/make-reel bees" status={[{t: 25, text: 'researching topic...'}, {t: 55, text: 'ready'}]} />
-      <TickRow items={['Research', 'Script', 'Motion', 'Render']} at={70} />
-      <DealCards cards={[{title: 'OPTION A', sub: 'fast setup'}, {title: 'OPTION B', sub: 'full custom'}]} at={95} />
+      <Terminal command="/make-reel bees" status={[{from: 34, text: 'picking 3 of 20 angles', dots: true}, {from: 78, text: '3 angles written', ok: true}]} />
+      <TickRow count={20} picked={[{index: 2, at: 50}, {index: 7, at: 60}, {index: 15, at: 70}]} left="20 angles" right="3 picked" rightAt={70} />
+      <DealCards cards={[{tag: '#3 MYTH', text: 'Bees do not see red the way we do.'}, {tag: '#8 HOW IT WORKS', text: 'A waggle dance encodes direction.'}, {tag: '#16 NUMBER', text: 'One sourced number goes here.'}]} at={80} />
     </Frame>
   ),
   rank: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="RankPanel + Stamp" caption="Scores that *count up.*">
       <RankPanel
+        dark
         title="RANKING"
         meta="tool.py"
         focusIndex={3}
         focusAt={80}
         rows={[
-          {score: 85.6, label: 'STRONG', tone: 'good', note: 'Primary source verified'},
-          {score: 81.4, label: 'STRONG', tone: 'good', note: 'Concrete visual beat'},
-          {score: 54.4, label: 'OK', tone: 'mid', note: 'Needs sharper hook'},
-          {score: 9.6, label: 'WEAK', tone: 'bad', note: 'Unverified claim'},
+          {score: 85.6, verdict: 'STRONG', text: 'First option text goes here', note: 'weakest: X'},
+          {score: 81.4, verdict: 'STRONG', text: 'Second option text'},
+          {score: 54.4, verdict: 'OK', tone: 'mid', text: 'Third option text'},
+          {score: 9.6, verdict: 'WEAK', tone: 'bad', text: 'The bad option', note: 'weakest: Y'},
         ]}
       />
       <Stamp text="DEALBREAKER" x={430} y={1080} at={96} />
@@ -53,8 +59,8 @@ const S = {
     <Frame dur={dur} tone={tone} name="PhonePost + CheckRows" caption="A post, cut where the feed *cuts.*">
       <PhonePost
         mediaBig="$18,000"
-        mediaSub="reported cost"
-        caption="Hook viewers in the first two lines before the feed truncates the rest of your post behind a read more toggle."
+        mediaSub="placeholder"
+        caption="This caption types out and gets cut at the character limit so you see exactly what the feed hides behind more."
         limit={90}
         cutAt={92}
         counter
@@ -67,7 +73,8 @@ const S = {
         at={110}
         rows={[
           ['PASS', 'LENGTH', '120 / 2200'],
-          ['PASS', 'SOURCE', 'verified'],
+          ['WARN', 'FIRST LINE', 'cut mid-thought'],
+          ['PASS', 'ONE ASK', 'comment a keyword'],
         ]}
       />
     </Frame>
@@ -75,37 +82,46 @@ const S = {
   redline: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="Redline + ScorePanel" caption="Edits you can *see.*">
       <Redline
+        dark
         meta="— report"
         dimAt={70}
-        counters={[{label: 'CLAIMS', value: 4}, {label: 'EDITS', value: 2}]}
+        counters={[{label: 'swaps', kind: 'swap'}, {label: 'hidden', kind: 'reveal'}]}
         segments={[
-          {text: 'Keep '},
-          {text: 'vague', strike: true, swap: 'concrete', at: 30},
-          {text: ' numbers '},
-          {text: 'always', strike: true, at: 50},
-          {text: ' sourced.'},
+          'The ',
+          {swap: [' - ', ', '], at: 40},
+          'honestly',
+          {del: 'basically', at: 52},
+          ' works',
+          {reveal: 'ZWSP', show: 'gone', at: 60},
+          '. Ship it',
+          {add: ' today', at: 64},
+          '.',
         ]}
       />
-      <ScorePanel from={32.5} to={79.7} enterAt={70} changeAt={100} />
+      <ScorePanel dark title="SCORE" meta="5 checks" from={32.5} to={79.7} enterAt={70} changeAt={100} />
     </Frame>
   ),
   sort: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="SortTable + CompareCards" caption="Same data, *different* order.">
       <SortTable
-        columns={['ITEM', 'METRIC']}
+        title="LIST"
+        labelA="raw"
+        labelB="relative"
+        columns={['relative', 'item', 'raw']}
         sortAt={50}
         dimAt={90}
         rows={[
-          {lead: 'Option A', value: '180K', orderA: 0, orderB: 1},
-          {lead: 'Option B', value: '420K', orderA: 1, orderB: 0},
+          {lead: '60.0x', title: 'Item A', sub: 'detail line', right: '180,000', orderA: 2, orderB: 0},
+          {lead: '37.5x', title: 'Item B', sub: 'detail line', right: '412,000', orderA: 1, orderB: 1},
+          {lead: '1.3x', title: 'Item C', sub: 'detail line', right: '1,200,000', orderA: 0, orderB: 2},
         ]}
       />
       <CompareCards
         at={92}
         dimColdAt={115}
         cards={[
-          {title: 'BEFORE', big: '2.1K', verdict: 'COLD'},
-          {title: 'AFTER', big: '48K', hot: true, verdict: 'HOT'},
+          {title: '@big', sub: '2,000,000 followers', big: '400K', bigLabel: 'views', verdict: 'quiet day'},
+          {title: '@small', sub: '4,000 followers', big: '400K', bigLabel: 'views', verdict: 'something', hot: true},
         ]}
       />
     </Frame>
@@ -114,8 +130,10 @@ const S = {
     <Frame dur={dur} tone={tone} name="ProCon + Coin" caption="What it does. What it *doesn't.*">
       <ProCon
         at={10}
-        pro={['Concrete visual beats', 'Sourced claims only']}
-        con={['No floating text', 'No invented numbers']}
+        rows={[
+          {ok: true, title: 'Catches bad hooks', note: 'measured claim + source'},
+          {ok: false, title: 'Picks winners', note: 'honest limitation'},
+        ]}
       />
       <Coin at={70} />
     </Frame>
@@ -143,10 +161,10 @@ const S = {
         title="VALUES"
         meta="source, year"
         rows={[
-          {label: 'Row A', value: 72, display: '72%'},
-          {label: 'Row B', value: 41, display: '41%'},
-          {label: 'Row C', value: 88, display: '88%', hot: true},
-          {label: 'Row D', value: 19, display: '19%'},
+          {label: 'Option A', value: 72, display: '72%'},
+          {label: 'Option B', value: 41, display: '41%'},
+          {label: 'Option C', value: 88, display: '88%', hot: true},
+          {label: 'Option D', value: 19, display: '19%'},
         ]}
       />
     </Frame>
@@ -177,7 +195,7 @@ const S = {
   ),
   chat: ({dur, tone}) => (
     <Frame dur={dur} tone={tone} name="ChatPrompt + ChipCloud" caption="Paste it into *Claude.*">
-      <ChatPrompt link="github.com/owner/repo" text="Install this skill, then try it." />
+      <ChatPrompt link="github.com/owner/repo" text="Install this skill, then try it." pasteAt={20} sendAt={80} />
       <ChipCloud items={['/one', '/two', '/three', '/four', '/five', '/six', '/seven']} at={90} highlight="/one" />
     </Frame>
   ),
@@ -196,10 +214,10 @@ export const SHOW_TOTAL = SHOW_DURS.reduce((a, b) => a + b, 0);
 export const Showcase = () => (
   <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
     <Series>
-      {LIST.map(([key, bg]) => {
-        const Comp = S[key];
+      {LIST.map(([k, bg]) => {
+        const Comp = S[k];
         return (
-          <Series.Sequence key={key} durationInFrames={150}>
+          <Series.Sequence key={k} durationInFrames={150}>
             <Bg kind={bg} />
             <Comp dur={150} tone={toneOf(bg)} />
           </Series.Sequence>
