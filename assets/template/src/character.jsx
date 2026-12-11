@@ -8,7 +8,7 @@
 // A different character is a skill update, not a per-video choice.
 
 import React from 'react';
-import { Img, OffthreadVideo, getInputProps, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Panel } from './lib.jsx';
 
 export const IDENTITY = Object.freeze({
@@ -17,9 +17,9 @@ export const IDENTITY = Object.freeze({
   skin: '#E2A57C',
   skinShade: '#C98760',
   hair: '#2A1C17',
-  hairHi: '#4A342A',
-  hoodie: '#F7F6F1',         // cream hoodie, so Remi reads on cream, dark and accent backgrounds
-  hoodieShade: '#DCD4C6',
+  hairShine: '#4A332A',
+  outfit: '#F7F6F1',         // cream hoodie, so Remi reads on cream, dark and accent backgrounds
+  outfitShade: '#DCD8CC',
   accent: '#EE4519',         // fixed: drawstring tips, chest patch, blush (does not follow setTheme)
   line: '#18161A',
   lineW: 8,
@@ -29,9 +29,9 @@ export const EXPRESSIONS = ['neutral', 'smile', 'grin', 'surprised', 'thinking',
 export const POSES = ['idle', 'lean', 'tilt'];
 export const HANDS = ['none', 'wave', 'point-up', 'point-left', 'thumbs-up', 'chin', 'shrug', 'open'];
 
-// Fixed on-screen placement (bottom-right); content must stay out of x > 580 when y > 1300
+// Fixed on-screen placement (bottom-right); content must stay out of x > 600 when y > 1300
 export const PRESENTER_BOX = { x: 600, y: 1215, w: 470, h: 705 };
-export const REAL_CARD = { x: 640, y: 1320, w: 380, h: 520 };
+export const REAL_CARD = { x: 640, y: 1290, w: 370, h: 470 };
 
 const L = IDENTITY.line;
 const LW = IDENTITY.lineW;
@@ -100,7 +100,7 @@ const Mouth = ({ expr, talkOpen }) => {
 const Sleeve = ({ d }) => (
   <>
     <path d={d} fill="none" stroke={L} strokeWidth={64} strokeLinecap="round" strokeLinejoin="round" />
-    <path d={d} fill="none" stroke={IDENTITY.hoodie} strokeWidth={48} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={d} fill="none" stroke={IDENTITY.outfit} strokeWidth={48} strokeLinecap="round" strokeLinejoin="round" />
   </>
 );
 
@@ -176,7 +176,19 @@ const Hands = ({ hands, f }) => {
   }
 };
 
-export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none', changeAt = 0 }) => {
+export const beatAt = (beats = [{ t: 0 }], f = 0) => {
+  let cur = beats[0] || { t: 0, expression: 'neutral', pose: 'idle', hands: 'none' };
+  let changedFrame = cur.t || 0;
+  for (const b of beats) {
+    if (f >= b.t) {
+      if (b.t !== cur.t) changedFrame = b.t;
+      cur = b;
+    }
+  }
+  return { ...cur, changedAt: Math.max(0, f - changedFrame) };
+};
+
+export const Remi = ({ expression = 'neutral', pose = 'idle', hands = 'none', changedAt = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const breathe = Math.sin(f / 20);
@@ -184,7 +196,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
   const talkOpen = expression === 'talk' && Math.sin(f * 0.9) > 0;
   const headRot = pose === 'tilt' ? -7 : pose === 'lean' ? 5 : 0;
   const headX = pose === 'lean' ? -14 : 0;
-  const handIn = spring({ frame: f - changeAt, fps, config: { damping: 14, stiffness: 160 } });
+  const handIn = spring({ frame: changedAt, fps, config: { damping: 14, stiffness: 160 } });
 
   return (
     <svg viewBox="0 0 600 900" width="100%" height="100%" style={{ overflow: 'visible' }}>
@@ -192,7 +204,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
         {/* Hoodie torso */}
         <path
           d="M 110 900 L 125 600 Q 135 500 220 480 L 380 480 Q 465 500 475 600 L 490 900 Z"
-          fill={IDENTITY.hoodie}
+          fill={IDENTITY.outfit}
           stroke={L}
           strokeWidth={LW}
           strokeLinejoin="round"
@@ -201,7 +213,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
         <path
           d="M 218 480 Q 298 546 378 480"
           fill="none"
-          stroke={IDENTITY.hoodieShade}
+          stroke={IDENTITY.outfitShade}
           strokeWidth={20}
           strokeLinecap="round"
         />
@@ -241,7 +253,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
           <path
             d="M 244 150 Q 308 136 356 164"
             fill="none"
-            stroke={IDENTITY.hairHi}
+            stroke={IDENTITY.hairShine}
             strokeWidth={10}
             strokeLinecap="round"
           />
@@ -266,7 +278,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
         </g>
 
         {/* Hands */}
-        <g transform={`translate(0 ${(1 - handIn) * 60})`} opacity={Math.min(1, handIn * 1.4)}>
+        <g transform={`translate(0 ${(1 - handIn) * 160})`} opacity={Math.min(1, handIn * 1.4)}>
           <Hands hands={hands} f={f} />
         </g>
       </g>
@@ -277,14 +289,7 @@ export const Character = ({ expression = 'neutral', pose = 'idle', hands = 'none
 export const Presenter = ({ beats = [{ t: 0 }], enterAt = 0 }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  let cur = beats[0] || { t: 0, expression: 'neutral', pose: 'idle', hands: 'none' };
-  let changeAt = cur.t || 0;
-  for (const b of beats) {
-    if (f >= b.t) {
-      if (b.hands !== cur.hands) changeAt = b.t;
-      cur = b;
-    }
-  }
+  const cur = beatAt(beats, f);
   const ent = spring({ frame: f - enterAt, fps, config: { damping: 15, stiffness: 120 } });
   const B = PRESENTER_BOX;
   return (
@@ -297,14 +302,13 @@ export const Presenter = ({ beats = [{ t: 0 }], enterAt = 0 }) => {
         height: B.h,
         transform: `translateY(${(1 - ent) * 700}px)`,
         opacity: f >= enterAt ? 1 : 0,
-        pointerEvents: 'none',
       }}
     >
-      <Character
+      <Remi
         expression={cur.expression || 'neutral'}
         pose={cur.pose || 'idle'}
         hands={cur.hands || 'none'}
-        changeAt={changeAt}
+        changedAt={cur.changedAt}
       />
     </div>
   );
@@ -315,16 +319,16 @@ export const RealFace = ({ src, kind = 'video', shape = 'card', startFrom = 0, e
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ent = spring({ frame: f - enterAt, fps, config: { damping: 15, stiffness: 120 } });
-  const url = staticFile(src);
+  const url = staticFile('presenter/' + src);
   const mediaStyle = {
     width: '100%',
     height: '100%',
     objectFit: shape === 'cutout' ? 'contain' : 'cover',
-    objectPosition: shape === 'cutout' ? 'bottom' : 'center',
+    objectPosition: 'bottom',
   };
   const media =
     kind === 'video' ? (
-      <OffthreadVideo src={url} startFrom={startFrom} style={mediaStyle} />
+      <OffthreadVideo src={url} startFrom={startFrom} muted transparent={shape === 'cutout'} style={mediaStyle} />
     ) : (
       <Img src={url} style={mediaStyle} />
     );
@@ -350,7 +354,7 @@ export const RealFace = ({ src, kind = 'video', shape = 'card', startFrom = 0, e
   const R = REAL_CARD;
   return (
     <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - ent) * 700}px)` }}>
-      <Panel x={R.x} y={R.y} w={R.w} h={R.h}>
+      <Panel x={R.x} y={R.y} w={R.w} h={R.h} r={34}>
         {media}
       </Panel>
     </div>
